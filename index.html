@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Interactivo - Módulo Avanzado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="title">CSS Avanzado Interactivo</h1>
+                <p class="subtitle">
+                    Explora Flexbox, CSS Grid, Media Queries, Transformaciones y Tipografía Fluida con controles interactivos
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="container">
+            <div class="main-content">
+                
+                <!-- 1. Flexbox Playground -->
+                <section class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">🔧 Flexbox Profundo</h2>
+                            <p class="card-description">Experimenta con ejes, alineación, gap, wrap y order</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetFlexbox()">🔄 Reiniciar</button>
+                    </div>
+                    
+                    <div class="grid-5">
+                        <div>
+                            <div class="demo-area" id="flexbox-demo">
+                                <div class="demo-item demo-item-blue" data-order="1">
+                                    <div>#1</div>
+                                    <div class="order-indicator">(1)</div>
+                                </div>
+                                <div class="demo-item demo-item-blue" data-order="2">
+                                    <div>#2</div>
+                                    <div class="order-indicator">(2)</div>
+                                </div>
+                                <div class="demo-item demo-item-blue" data-order="3">
+                                    <div>#3</div>
+                                    <div class="order-indicator">(3)</div>
+                                </div>
+                                <div class="demo-item demo-item-blue" data-order="4">
+                                    <div>#4</div>
+                                    <div class="order-indicator">(4)</div>
+                                </div>
+                                <div class="demo-item demo-item-blue" data-order="5">
+                                    <div>#5</div>
+                                    <div class="order-indicator">(5)</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="control-group">
+                                <h4 class="control-title">Layout</h4>
+                                <div class="form-control">
+                                    <label class="form-label">flex-direction</label>
+                                    <select class="form-input" id="flex-direction" onchange="updateFlexbox()">
+                                        <option value="row">row</option>
+                                        <option value="row-reverse">row-reverse</option>
+                                        <option value="column">column</option>
+                                        <option value="column-reverse">column-reverse</option>
+                                    </select>
+                                </div>
+                                <div class="form-control">
+                                    <label class="form-label">flex-wrap</label>
+                                    <select class="form-input" id="flex-wrap" onchange="updateFlexbox()">
+                                        <option value="nowrap">nowrap</option>
+                                        <option value="wrap">wrap</option>
+                                        <option value="wrap-reverse">wrap-reverse</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Alineación</h4>
+                                <div class="form-control">
+                                    <label class="form-label">justify-content</label>
+                                    <select class="form-input" id="justify-content" onchange="updateFlexbox()">
+                                        <option value="flex-start">flex-start</option>
+                                        <option value="center" selected>center</option>
+                                        <option value="flex-end">flex-end</option>
+                                        <option value="space-between">space-between</option>
+                                        <option value="space-around">space-around</option>
+                                        <option value="space-evenly">space-evenly</option>
+                                    </select>
+                                </div>
+                                <div class="form-control">
+                                    <label class="form-label">align-items</label>
+                                    <select class="form-input" id="align-items" onchange="updateFlexbox()">
+                                        <option value="stretch">stretch</option>
+                                        <option value="flex-start">flex-start</option>
+                                        <option value="center" selected>center</option>
+                                        <option value="flex-end">flex-end</option>
+                                        <option value="baseline">baseline</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Espaciado</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>gap: <span id="gap-value">16</span>px</span>
+                                        <span>0–48</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="flex-gap" min="0" max="48" value="16" oninput="updateFlexbox()">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Order por ítem</h4>
+                                <div class="order-grid">
+                                    <input type="number" class="order-input" value="1" onchange="updateFlexboxOrder(0, this.value)">
+                                    <input type="number" class="order-input" value="2" onchange="updateFlexboxOrder(1, this.value)">
+                                    <input type="number" class="order-input" value="3" onchange="updateFlexboxOrder(2, this.value)">
+                                    <input type="number" class="order-input" value="4" onchange="updateFlexboxOrder(3, this.value)">
+                                    <input type="number" class="order-input" value="5" onchange="updateFlexboxOrder(4, this.value)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <button class="code-toggle" onclick="toggleCode('flexbox-code')">
+                            <span class="code-arrow">▶</span>
+                            Ver CSS generado
+                            <span class="code-badge">mostrar</span>
+                        </button>
+                        <div class="code-content" id="flexbox-code" style="display: none;">
+                            <pre class="code-pre" id="flexbox-css">
+.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Grid Playground -->
+                <section class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">🎯 CSS Grid</h2>
+                            <p class="card-description">Controla columnas, filas, gaps y auto-flow</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetGrid()">🔄 Reiniciar</button>
+                    </div>
+                    
+                    <div class="grid-5">
+                        <div>
+                            <div class="demo-area" id="grid-demo">
+                                <div class="demo-item demo-item-emerald">Celda 1</div>
+                                <div class="demo-item demo-item-emerald">Celda 2</div>
+                                <div class="demo-item demo-item-emerald">Celda 3</div>
+                                <div class="demo-item demo-item-emerald">Celda 4</div>
+                                <div class="demo-item demo-item-emerald">Celda 5</div>
+                                <div class="demo-item demo-item-emerald">Celda 6</div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="control-group">
+                                <h4 class="control-title">Estructura</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>columns: repeat(<span id="cols-value">3</span>, 1fr)</span>
+                                        <span>1–6</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="grid-cols" min="1" max="6" value="3" oninput="updateGrid()">
+                                </div>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>rows: repeat(<span id="rows-value">2</span>, minmax(80px, auto))</span>
+                                        <span>1–6</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="grid-rows" min="1" max="6" value="2" oninput="updateGrid()">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Espaciado</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>column-gap: <span id="col-gap-value">12</span>px</span>
+                                        <span>0–48</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="grid-col-gap" min="0" max="48" value="12" oninput="updateGrid()">
+                                </div>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>row-gap: <span id="row-gap-value">12</span>px</span>
+                                        <span>0–48</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="grid-row-gap" min="0" max="48" value="12" oninput="updateGrid()">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Comportamiento</h4>
+                                <div class="form-control">
+                                    <label class="form-label">grid-auto-flow</label>
+                                    <select class="form-input" id="grid-auto-flow" onchange="updateGrid()">
+                                        <option value="row">row</option>
+                                        <option value="column">column</option>
+                                        <option value="dense">dense</option>
+                                        <option value="row dense">row dense</option>
+                                        <option value="column dense">column dense</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Presets</h4>
+                                <div style="display: grid; gap: 0.5rem;">
+                                    <button class="btn btn-secondary" onclick="setGridPreset('header')">Header + 2 col</button>
+                                    <button class="btn btn-secondary" onclick="setGridPreset('sidebar')">Sidebar layout</button>
+                                    <button class="btn btn-secondary" onclick="setGridPreset('gallery')">Galería 5×3</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <button class="code-toggle" onclick="toggleCode('grid-code')">
+                            <span class="code-arrow">▶</span>
+                            Ver CSS generado
+                            <span class="code-badge">mostrar</span>
+                        </button>
+                        <div class="code-content" id="grid-code" style="display: none;">
+                            <pre class="code-pre" id="grid-css">
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(80px, auto));
+  column-gap: 12px;
+  row-gap: 12px;
+  grid-auto-flow: row;
+}
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Media & Container Queries -->
+                <section class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">📱 Media & Container Queries</h2>
+                            <p class="card-description">Simula cambios responsivos por viewport y contenedor</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetMedia()">🔄 Reiniciar</button>
+                    </div>
+                    
+                    <div class="grid-3">
+                        <div>
+                            <div class="control-group">
+                                <h4 class="control-title">Simulación</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>Viewport: <span id="viewport-value">900</span>px</span>
+                                        <span>280–1600</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="viewport-width" min="280" max="1600" value="900" oninput="updateMedia()">
+                                </div>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>Container: <span id="container-value">480</span>px</span>
+                                        <span>200–1200</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="container-width" min="200" max="1200" value="480" oninput="updateMedia()">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="viewport-sim">
+                                <div class="viewport-header" id="viewport-header">
+                                    Viewport: 900px
+                                </div>
+                                <div class="viewport-content">
+                                    <div class="container-sim" id="container-sim">
+                                        <div class="demo-item demo-item-amber" id="container-demo" style="height: auto; min-height: 60px; padding: 1.5rem;">
+                                            <div style="font-size: 1.125rem; font-weight: 600;">@container demo</div>
+                                            <div style="font-size: 0.875rem; opacity: 0.8; margin-top: 0.25rem;" id="container-status">
+                                                Medio (400–699px)
+                                            </div>
+                                        </div>
+                                        <div id="responsive-cards" style="margin-top: 1.5rem; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr;">
+                                            <div style="border-radius: 12px; border: 2px solid #e5e7eb; background: white; padding: 1rem;">
+                                                <div style="font-weight: 600; color: #1e293b;">Tarjeta 1</div>
+                                                <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.25rem;">Contenido responsive</div>
+                                            </div>
+                                            <div style="border-radius: 12px; border: 2px solid #e5e7eb; background: white; padding: 1rem;">
+                                                <div style="font-weight: 600; color: #1e293b;">Tarjeta 2</div>
+                                                <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.25rem;">Contenido responsive</div>
+                                            </div>
+                                            <div style="border-radius: 12px; border: 2px solid #e5e7eb; background: white; padding: 1rem;">
+                                                <div style="font-weight: 600; color: #1e293b;">Tarjeta 3</div>
+                                                <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.25rem;">Contenido responsive</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <button class="code-toggle" onclick="toggleCode('media-code')">
+                            <span class="code-arrow">▶</span>
+                            Ver CSS generado
+                            <span class="code-badge">mostrar</span>
+                        </button>
+                        <div class="code-content" id="media-code" style="display: none;">
+                            <pre class="code-pre">
+/* Media queries */
+@media (min-width: 640px) { 
+  .grid { grid-template-columns: 1fr 1fr; } 
+}
+@media (min-width: 1024px) { 
+  .grid { grid-template-columns: 1fr 1fr 1fr; } 
+}
+
+/* Container queries */
+.card-wrap { container-type: inline-size; }
+@container (min-width: 700px) { 
+  .card { background: #ecfccb; } 
+}
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Transforms & Animations -->
+                <section class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">✨ Transformaciones & Animaciones</h2>
+                            <p class="card-description">Controla transform, transition y @keyframes</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetTransform()">🔄 Reiniciar</button>
+                    </div>
+                    
+                    <div class="grid-5">
+                        <div>
+                            <div class="transform-demo">
+                                <div class="transform-box" id="transform-box">
+                                    Caja
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="control-group">
+                                <h4 class="control-title">Transformaciones</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>rotate: <span id="rotate-value">0</span>°</span>
+                                        <span>-180–180</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="rotate" min="-180" max="180" value="0" oninput="updateTransform()">
+                                </div>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>scale: <span id="scale-value">1.00</span></span>
+                                        <span>0.25–2</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="scale" min="0.25" max="2" step="0.01" value="1" oninput="updateTransform()">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Distorsión</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>skewX: <span id="skewX-value">0</span>°</span>
+                                        <span>-45–45</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="skewX" min="-45" max="45" value="0" oninput="updateTransform()">
+                                </div>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>skewY: <span id="skewY-value">0</span>°</span>
+                                        <span>-45–45</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="skewY" min="-45" max="45" value="0" oninput="updateTransform()">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Posición</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>translateX: <span id="translateX-value">0</span>px</span>
+                                        <span>-120–120</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="translateX" min="-120" max="120" value="0" oninput="updateTransform()">
+                                </div>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>translateY: <span id="translateY-value">0</span>px</span>
+                                        <span>-120–120</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="translateY" min="-120" max="120" value="0" oninput="updateTransform()">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Transición</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>duration: <span id="duration-value">300</span>ms</span>
+                                        <span>0–2000</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="duration" min="0" max="2000" value="300" oninput="updateTransform()">
+                                </div>
+                                <div class="form-control">
+                                    <label class="form-label">easing</label>
+                                    <select class="form-input" id="easing" onchange="updateTransform()">
+                                        <option value="linear">linear</option>
+                                        <option value="ease">ease</option>
+                                        <option value="ease-in">ease-in</option>
+                                        <option value="ease-out">ease-out</option>
+                                        <option value="ease-in-out" selected>ease-in-out</option>
+                                        <option value="cubic-bezier(0.4,0,0.2,1)">cubic-bezier(0.4,0,0.2,1)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="toggleAnimation()" id="anim-btn">
+                                🎬 Reproducir animación
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <button class="code-toggle" onclick="toggleCode('transform-code')">
+                            <span class="code-arrow">▶</span>
+                            Ver CSS generado
+                            <span class="code-badge">mostrar</span>
+                        </button>
+                        <div class="code-content" id="transform-code" style="display: none;">
+                            <pre class="code-pre" id="transform-css">
+.box {
+  transform: translate(0px, 0px) rotate(0deg) scale(1) skew(0deg, 0deg);
+  transition: transform 300ms ease-in-out;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: translate(0,0) rotate(0) scale(1) skew(0,0); }
+  25% { transform: translate(8px,-6px) rotate(5deg) scale(1.05) skew(2deg,0); }
+  50% { transform: translate(-6px,8px) rotate(-5deg) scale(0.95) skew(0,2deg); }
+  75% { transform: translate(4px,4px) rotate(2deg) scale(1.02) skew(-1deg,0); }
+}
+.box.animated { animation: wiggle 1.2s ease-in-out infinite; }
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Fluid Typography -->
+                <section class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">📝 Tipografía Fluida & Responsive</h2>
+                            <p class="card-description">Experimenta con clamp(), layouts fluidos y patrones modernos</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="resetTypography()">🔄 Reiniciar</button>
+                    </div>
+                    
+                    <div class="grid-3">
+                        <div>
+                            <div class="control-group">
+                                <h4 class="control-title">Viewport</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>Ancho: <span id="typo-viewport-value">900</span>px</span>
+                                        <span>320–1600</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="typo-viewport" min="320" max="1600" value="900" oninput="updateTypography()">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h4 class="control-title">Clamp Values</h4>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>min: <span id="typo-min-value">16</span>px</span>
+                                        <span>10–24</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="typo-min" min="10" max="24" value="16" oninput="updateTypography()">
+                                </div>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>preferred: <span id="typo-pref-value">22</span>px</span>
+                                        <span>14–28</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="typo-pref" min="14" max="28" value="22" oninput="updateTypography()">
+                                </div>
+                                <div class="range-control">
+                                    <div class="range-label">
+                                        <span>max: <span id="typo-max-value">36</span>px</span>
+                                        <span>24–64</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="typo-max" min="24" max="64" value="36" oninput="updateTypography()">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="viewport-sim">
+                                <div class="viewport-header" id="typo-viewport-header">
+                                    Viewport simulado: 900px
+                                </div>
+                                <div class="viewport-content" id="typo-content">
+                                    <h3 id="typo-title" style="font-weight: 700; background: linear-gradient(135deg, #3b82f6, #8b5cf6); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; margin-bottom: 2rem;">
+                                        Tipografía fluida con clamp()
+                                    </h3>
+                                    <p id="typo-paragraph" style="color: #374151; line-height: 1.6; margin-bottom: 2rem;">
+                                        Este párrafo usa una fórmula personalizada con calc() para interpolar tamaños de fuente. 
+                                        Se adapta fluidamente al tamaño del viewport, creando una experiencia de lectura óptima.
+                                    </p>
+                                    <div id="typo-cards" style="display: grid; gap: 1rem;">
+                                        <div class="demo-item demo-item-blue" style="height: auto; padding: 1.5rem;">
+                                            <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Columna A</h4>
+                                            <p style="font-size: 0.875rem;">Contenido responsive que se adapta al viewport.</p>
+                                        </div>
+                                        <div class="demo-item demo-item-emerald" style="height: auto; padding: 1.5rem;">
+                                            <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Columna B</h4>
+                                            <p style="font-size: 0.875rem;">Layout fluido con CSS Grid moderno.</p>
+                                        </div>
+                                        <div class="demo-item demo-item-purple" style="height: auto; padding: 1.5rem;">
+                                            <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Columna C</h4>
+                                            <p style="font-size: 0.875rem;">Tipografía escalable y accesible.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <button class="code-toggle" onclick="toggleCode('typography-code')">
+                            <span class="code-arrow">▶</span>
+                            Ver CSS generado
+                            <span class="code-badge">mostrar</span>
+                        </button>
+                        <div class="code-content" id="typography-code" style="display: none;">
+                            <pre class="code-pre" id="typography-css">
+:root {
+  --fluid-text: clamp(16px, 22px + 2vw, 36px);
+}
+
+h1 { 
+  font-size: var(--fluid-text); 
+}
+
+/* Fórmula alternativa */
+p { 
+  font-size: calc(16px + ((36 - 16) * ((100vw - 320px) / (1600 - 320)))); 
+}
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <p>
+                        💡 <strong>Consejo pedagógico:</strong> Usa este módulo interactivo para explicar el <em>por qué</em> de cada propiedad CSS. 
+                        Anima a los estudiantes a reproducir diseños reales experimentando con los controles.
+                    </p>
+                    <div class="footer-tags">
+                        <span>🔧 Flexbox</span>
+                        <span>•</span>
+                        <span>🎯 CSS Grid</span>
+                        <span>•</span>
+                        <span>📱 Responsive</span>
+                        <span>•</span>
+                        <span>✨ Animaciones</span>
+                        <span>•</span>
+                        <span>📝 Tipografía</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
